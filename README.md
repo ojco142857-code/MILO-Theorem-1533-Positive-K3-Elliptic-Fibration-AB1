@@ -1,4 +1,4 @@
-# Logro Matemático #15 — Teorema #1533 de MILO (`fibracion_eliptica_K3_positiva_y_seccion_racional_8_150`)
+# Teorema #1533 de MILO (`fibracion_eliptica_K3_positiva_y_seccion_racional_8_150`)
 
 **Fibración elíptica $E_u$ de la superficie K3 positiva $1 - F(p)F(q) = \square$, sección genérica $2P_0$ y ubicación exacta de AB1**  
 *Elliptic fibration $E_u$ of the positive K3 surface $1 - F(p)F(q) = \square$, generic section $2P_0$, and exact location of AB1*
