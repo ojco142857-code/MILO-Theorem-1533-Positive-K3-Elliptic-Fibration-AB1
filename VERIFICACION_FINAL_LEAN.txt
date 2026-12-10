@@ -1,0 +1,53 @@
+VERIFICACIÓN FINAL FORMAL — LOGRO MATEMÁTICO #15 (TEOREMA #1533 DE MILO)
+=========================================================================
+
+Fecha y hora local (Honda, Tolima, Colombia): 2026-12-09 14:48:10 -05:00
+Proyecto: MILO — Cuadrados Mágicos 3×3 de Cuadrados Perfectos (Dominio Estricto +z² > 0)
+Teorema: #1533 del Índice Maestro (`fibracion_eliptica_K3_positiva_y_seccion_racional_8_150`)
+Fuente en MILO: FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean (Sección 8.150, líneas 21–96, 202–217 y 903–951)
+
+1. ENTORNO Y EJECUCIÓN SERIAL
+-----------------------------
+- Toolchain: leanprover/lean4:v4.36.0 (Release, x86_64-unknown-linux-gnu)
+- Modo: ejecución estrictamente serial (`LEAN_NUM_THREADS=1`, `-j 1`)
+- Procesos Lean activos antes y después: `LEAN_ACTIVOS_INICIO: 0`, `LEAN_ACTIVOS: 0`
+- Archivo 1 (`Teorema1533FibracionK3PositivaAB1.lean`): `EXIT_CODE_1: 0` (0 errores, 0 warnings)
+- Archivo 2 (`Teorema1533FibracionK3PositivaAB1Verificado.lean`): `EXIT_CODE_2: 0` (0 errores, 0 warnings)
+- `sorry`: 0 | `sorryAx`: 0 | `native_decide`: 0
+
+2. AUDITORÍA `#print axioms` (6/6 DECLARACIONES — SOLO AXIOMAS ESTÁNDAR)
+------------------------------------------------------------------------
+- `MILO_Seccion_8_150.fibracion_eliptica_K3_positiva_y_seccion_racional_8_150`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.positividad_estricta_y_siete_cuadrados_AB1_1533`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.identidad_K3_positiva_y_punto_AB1_1533`
+  -> `[propext]`
+- `MILO_Seccion_8_150.seccion_generica_2P0_y_obstruccion_positividad_1533`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.acotamientos_no_cuadrados_y_primitividad_AB1_1533`
+  -> `[propext]`
+- `MILO_Seccion_8_150.teorema_1533_maestro_K3_positiva_AB1`
+  -> `[propext, Classical.choice, Quot.sound]`
+
+3. VERIFICACIÓN INDEPENDIENTE EN SYMPY 1.14.0 (ARITMÉTICA EXACTA)
+-----------------------------------------------------------------
+- Sección genérica `q(2P₀) = -2/u`: `1 - u*F(-2/u) = ((3u² - 4)/(u² + 4))²`.
+- Punto AB1 en la superficie K3 positiva: `p₀ = 3/4` -> `u₀ = F(3/4) = 336/625`,
+  `q₀ = 7/18` -> `F(7/18) = 138600/139129`, `1 - F(3/4)F(7/18) = 1615441/3478225 = (1271/1865)²`.
+- Curva `E_{336/625}` en `Q_AB1 = (3136/625, 31248/3125)`: ecuación exacta y recuperación `q = 7/18`.
+- Matriz `AB1`: 9 entradas estrictamente positivas (`> 0`) y distintas, `E = 425² = 180.625`,
+  `3E = 541.875`, `gcd(425², 23²) = 1`, 7/9 positivos en geometría `T6` (`600² < 360721 < 601²`,
+  `471² < 222121 < 472²`).
+
+4. COMPILACIÓN DE DOCUMENTOS LATEX (MIKTEX, 3 PASADAS EN DIRECTORIO TEMPORAL)
+-----------------------------------------------------------------------------
+- `Articulo_Cientifico_Teorema_1533.pdf`: OK | 3 páginas | 411.808 bytes | 0 errores | 0 referencias indefinidas
+- `Demostracion_Completa_Teorema_1533.pdf`: OK | 3 páginas | 297.998 bytes | 0 errores | 0 referencias indefinidas
+
+5. DELIMITACIÓN HONESTA DEL ALCANCE
+-----------------------------------
+Este logro opera íntegramente en el dominio estrictamente positivo (`+z² > 0`) y formaliza
+la fibración elíptica K3 positiva `E_u`, la sección `2P₀` y la ubicación exacta de `AB1`.
+No construye todavía un segundo `7/9` estrictamente positivo distinto de `AB1` ni un `8/9`
+positivo, y deja abiertos el cierre global de `N3` y el problema general `9/9` (`ω(E) >= 4`).

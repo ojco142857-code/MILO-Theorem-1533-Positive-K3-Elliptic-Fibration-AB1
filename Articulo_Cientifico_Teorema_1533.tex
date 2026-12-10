@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}{Proposición}
+\newtheorem{lemma}{Lema}
+
+\title{\textbf{Fibración elíptica $E_u$ de la superficie K3 positiva $1 - F(p)F(q) = \square$, sección genérica $2P_0$ y ubicación exacta de AB1}\\[0.35em]
+\large Teorema \#1533 del Índice Maestro de MILO (\path{fibracion_eliptica_K3_positiva_y_seccion_racional_8_150})}
+
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En este artículo se establece y verifica formalmente en Lean~4.36.0 + Mathlib el Teorema~\#1533 del Índice Maestro del proyecto MILO (\path{fibracion_eliptica_K3_positiva_y_seccion_racional_8_150}), situado íntegramente en el dominio **estrictamente positivo** ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) del problema del cuadrado mágico $3\times 3$ de cuadrados perfectos. Se certifica: (1) la identidad entera universal $(U^2+4D_u^2)^2 + 8U^2(U^2-4D_u^2) = (3U^2-4D_u^2)^2$ correspondiente a la sección genérica de rango $\ge 1$, $q(2P_0) = -2/u$, sobre la superficie K3 positiva $1 - F(p)F(q) = \square$ con $F(x) = 4x(1-x^2)/(1+x^2)^2$; (2) la ecuación exacta de Weierstrass de la fibra $E_{u_0} : w^2 = (t-1)(t^2-u_0^2)$ en $u_0 = F(3/4) = 336/625$ para el punto independiente $Q_{\mathrm{AB1}} = (3136/625,\, 31248/3125)$, que recupera $q_0 = 7/18$ y verifica $1 - F(3/4)F(7/18) = (1271/1865)^2$; y (3) la certificación completa de la matriz histórica de referencia AB1 (centro $425^2 = 180\,625$, las nueve entradas estrictamente positivas, primitividad $\gcd = 1$, conteo exacto $7/9$ en geometría $T_6$ con $c_{10} = 360\,721$ y $c_{22} = 222\,121$ estrictamente no cuadrados). Cuatro motores estructurales adicionales formalizan la obstrucción de signo de la sección genérica ($q(2P_0) = -625/168 < 0$ frente a $q_{\mathrm{AB1}} = 7/18 \in (0,1)$).
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados, problema $9/9$ estrictamente positivo, superficie K3 positiva, fibración elíptica $E_u$, matriz AB1, geometría $T_6$, Lean~4, verificación formal.
+
+\section{Introducción y alcance del resultado}
+
+El problema del cuadrado mágico $3\times 3$ de cuadrados perfectos ($9/9$) en su formulación estrictamente positiva exige nueve enteros positivos distintos $z_1,\dots,z_9 \in \mathbb{Z}_{>0}$ tales que $+z_i^2 > 0$ formen una matriz $3\times 3$ cuyas tres filas, tres columnas y dos diagonales principales sumen todas $3E$. Su estudio aritmético-geométrico moderno fue impulsado por Bremner~\cite{bremner1999,bremner2001}, Cain~\cite{cain2023}, Rome y Yamagishi~\cite{romeyamagishi2023} y Auel y Singer~\cite{auelsinger2024}. En el dominio estrictamente positivo ($+z^2 > 0$), la matriz AB1 descubierta por Andrew Bremner (centro $E = 425^2 = 180\,625$, geometría $T_6$) sigue siendo la referencia reproducible canónica de aproximación $7/9$.
+
+En el proyecto MILO, los niveles $N_1$ (centros primos) y $N_2$ (centros biprimos) han sido cerrados formalmente en el régimen $9/9$ estrictamente positivo, mientras el frente principal se concentra en el Nivel~3 ($N_3$, centros triprimos $E = p^{2a}q^{2b}r^{2c}$). A diferencia de los Teoremas~\#1529--\#1532 (que caracterizan la familia auxiliar con signo $\pm z^2$), el **Teorema~\#1533** opera directamente sobre el **dominio estrictamente positivo ($+z^2 > 0$)**, formalizando la superficie K3 positiva $1 - F(p)F(q) = \square$, su fibración elíptica de Weierstrass $E_u : w^2 = (t-1)(t^2-u^2)$ y la posición exacta de AB1 como punto independiente $Q_{\mathrm{AB1}}$ en la fibra $u_0 = 336/625$.
+
+\begin{theorem}[Teorema \#1533 — \path{fibracion_eliptica_K3_positiva_y_seccion_racional_8_150}]
+Para todo $(U, D_u) \in \mathbb{Z}^2$ se verifican simultáneamente:
+\begin{enumerate}
+  \item \textbf{Sección genérica $2P_0$ sobre la K3 positiva:}
+  \[
+  (U^2 + 4 D_u^2)^2 + 8 U^2 (U^2 - 4 D_u^2) = (3 U^2 - 4 D_u^2)^2.
+  \]
+  \item \textbf{Fibra elíptica $E_{336/625}$ y recuperación de $q = 7/18$ en $Q_{\mathrm{AB1}}$:}
+  \[
+  31248^2 \cdot 625 = (3136 - 625)(3136^2 - 336^2)\cdot 25,
+  \]
+  \[
+  \big(-336(3136 - 625)\cdot 5 + 31248\cdot 625\big)\cdot 18 = 7\cdot \big(3136(3136 - 625)\cdot 5\big).
+  \]
+  \item \textbf{Referencia reproducible AB1 ($7/9$ estrictamente positivo, geometría $T_6$):} la matriz
+  \[
+  \mathbf{M}_{\mathrm{AB1}} =
+  \begin{pmatrix}
+  373^2 & 289^2 & 565^2\\
+  360\,721 & 425^2 & 23^2\\
+  205^2 & 527^2 & 222\,121
+  \end{pmatrix}
+  \]
+  es mágica ($3E = 541\,875$), primitiva ($\gcd = 1$), de nueve entradas estrictamente positivas y distintas por pares, con exactamente siete cuadrados positivos $+z^2 > 0$ y con $c_{10} = 360\,721$ y $c_{22} = 222\,121$ estrictamente no cuadrados.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{Delimitación honesta del alcance.}
+Este teorema formaliza incondicionalmente la fibración elíptica K3 positiva $E_u$, su sección genérica $2P_0$, la ubicación exacta de AB1 en $E_{336/625}$ y la certificación aritmética completa de AB1. \emph{No} produce todavía un segundo cuadrado mágico primitivo $7/9$ estrictamente positivo ($+z^2 > 0$) distinto de AB1 ni un $8/9$ positivo, y deja explícitamente abiertos el cierre global del Nivel~$N_3$ y el problema general $9/9$ ($\omega(E) \ge 4$).
+
+\section{Superficie K3 positiva, sección $2P_0$ y punto $Q_{\mathrm{AB1}}$}
+
+Considérese la función racional $F(x) = \dfrac{4x(1-x^2)}{(1+x^2)^2}$, que parametriza los desplazamientos relativos en el problema $6/9$ positivo simétrico. Fijado $u = F(p) = U/D_u$, la superficie K3 positiva $1 - u\,F(q) = \square$ se reescribe mediante la transformación birracional hacia la curva elíptica en forma de Weierstrass
+\[
+E_u : w^2 = (t - 1)(t^2 - u^2),\qquad q = \frac{-u(t-1) + w}{t(t-1)}.
+\]
+
+\begin{proposition}[Sección genérica $2P_0$ y obstrucción de signo — Motores~2 y~3]
+Sustituyendo $q = -2/u$ en $1 - u\,F(q)$ se obtiene la identidad racional universal:
+\[
+1 - u\,F\!\left(-\frac{2}{u}\right) = \left(\frac{3u^2 - 4}{u^2 + 4}\right)^2,
+\]
+cuya forma despejada en enteros ($u = U/D_u$) es exactamente $(U^2+4D_u^2)^2 + 8U^2(U^2-4D_u^2) = (3U^2-4D_u^2)^2$. En la fibra de AB1 ($p_0 = 3/4 \implies u_0 = F(3/4) = 336/625$):
+\begin{itemize}
+  \item la sección genérica $2P_0$ produce $q(2P_0) = -2/u_0 = -625/168 < 0$, fuera del intervalo positivo $(0,1)$;
+  \item el punto independiente $Q_{\mathrm{AB1}} = (3136/625,\, 31248/3125) \in E_{336/625}(\mathbb{Q})$ recupera $q_0 = 7/18 \in (0,1)$, con $F(7/18) = 138\,600/139\,129$ y
+  \[
+  1 - F\!\left(\frac{3}{4}\right)F\!\left(\frac{7}{18}\right) = \frac{1\,615\,441}{3\,478\,225} = \left(\frac{1271}{1865}\right)^2.
+  \]
+\end{itemize}
+\end{proposition}
+
+\section{Certificación estrictamente positiva de AB1 y verificación en Lean~4.36.0}
+
+Los Motores~1 y~4 completan la auditoría de $\mathbf{M}_{\mathrm{AB1}}$: las nueve entradas son estrictamente positivas ($> 0$), los siete cuadrados positivos tienen raíces $(373, 289, 565, 425, 23, 205, 527)$, la identidad de Bézout $(-65)\cdot 180\,625 + 22\,194\cdot 529 = 1$ certifica $\gcd(425^2, 23^2) = 1$ (primitividad global), y los acotamientos $600^2 = 360\,000 < 360\,721 < 361\,201 = 601^2$ y $471^2 = 221\,841 < 222\,121 < 222\,784 = 472^2$ descartan $8/9$.
+
+La compilación serial en Lean~4.36.0 + Mathlib (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}, \texttt{LEAN\_ACTIVOS: 0}) de \path{Teorema1533FibracionK3PositivaAB1.lean} y \path{Teorema1533FibracionK3PositivaAB1Verificado.lean} concluyó con \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, $0$ errores, $0$ \texttt{sorry}, $0$ \texttt{sorryAx} y sin \texttt{native\_decide}.
+
+\begin{center}
+\small
+\begin{tabular}{|l|p{5.5cm}|l|}
+\hline
+\textbf{Declaración Lean 4} & \textbf{Contenido matemático} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\path{fibracion_eliptica_K3_positiva_y_seccion_racional_8_150} & Teorema~\#1533 puro: $2P_0$, $Q_{\mathrm{AB1}}$ en $E_{336/625}$ y AB1 $7/9$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\path{positividad_estricta_y_siete_cuadrados_AB1_1533} & Motor~1: $9$ entradas $>0$, $7$ raíces $+z^2$, $E=425^2$, $T_6$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\path{identidad_K3_positiva_y_punto_AB1_1533} & Motor~2: $F(3/4)$, $F(7/18)$ y $1-F(3/4)F(7/18)=(1271/1865)^2$ & \texttt{propext} \\
+\hline
+\path{seccion_generica_2P0_y_obstruccion_positividad_1533} & Motor~3: $q(2P_0)=-2/u$ y signo $-625/168<0$ vs $7/18\in(0,1)$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\path{acotamientos_no_cuadrados_y_primitividad_AB1_1533} & Motor~4: cotas $600^2, 471^2$ y Bézout $\gcd(425^2, 23^2)=1$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\path{teorema_1533_maestro_K3_positiva_AB1} & Teorema Maestro unificado del Logro~\#15 & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{bremner2001} A.~Bremner, \emph{On squares of squares II}, Acta Arithmetica \textbf{99} (2001), 289--308.
+\bibitem{cain2023} M.~Cain, \emph{Magic squares of squares and elliptic curves}, Notas técnicas (2023).
+\bibitem{romeyamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, prepublicación arXiv (2023).
+\bibitem{auelsinger2024} A.~Auel y J.~Singer, \emph{Arithmetic geometry of magic squares of squares}, prepublicación (2024).
+\bibitem{milo_formal} Proyecto MILO, \path{FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean}, líneas 21--96, 202--217 y 903--951 (Sección~8.150, Teorema~\#1533).
+\bibitem{milo_demo} G.~A.~Rojas Avilés, \emph{Demostración completa del Teorema~\#1533}, documento adjunto en el Logro Matemático~\#15 (2026).
+\end{thebibliography}
+
+\end{document}

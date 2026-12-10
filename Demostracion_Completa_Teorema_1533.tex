@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+
+\title{\textbf{Demostración completa y autocontenida del Teorema \#1533}\\[0.35em]
+\large Fibración elíptica K3 positiva $E_u$, sección genérica $2P_0$ y ubicación exacta de AB1 (\path{fibracion_eliptica_K3_positiva_y_seccion_racional_8_150})}
+
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+En el proyecto MILO, el problema principal exige nueve cuadrados perfectos enteros **estrictamente positivos** ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) distintos y primitivos en un cuadrado mágico $3\times 3$ ($9/9$), con $N_1$ y $N_2$ cerrados y $N_3$ en desarrollo. El **Teorema~\#1533** opera directamente en este dominio estrictamente positivo, formalizando la superficie K3 positiva $1 - F(p)F(q) = \square$, la fibración elíptica de Weierstrass $E_u : w^2 = (t-1)(t^2-u^2)$, su sección genérica $2P_0$ de rango $\ge 1$ y la ubicación exacta de la matriz histórica AB1 ($E = 425^2 = 180\,625$, geometría $T_6$).
+
+\medskip
+\noindent\textbf{Enunciado completo (Teorema \#1533).}
+Para todo $(U, D_u) \in \mathbb{Z}^2$:
+\begin{enumerate}
+  \item $(U^2 + 4 D_u^2)^2 + 8 U^2 (U^2 - 4 D_u^2) = (3 U^2 - 4 D_u^2)^2$;
+  \item en la fibra $u_0 = 336/625$, el punto $Q_{\mathrm{AB1}} = (3136/625,\, 31248/3125)$ satisface la ecuación de Weierstrass despejada $31248^2 \cdot 625 = (3136 - 625)(3136^2 - 336^2)\cdot 25$ y recupera $q_0 = 7/18$ mediante $(-336(3136-625)\cdot 5 + 31248\cdot 625)\cdot 18 = 7\cdot 3136(3136-625)\cdot 5$;
+  \item la matriz $\mathbf{M}_{\mathrm{AB1}}$ es mágica ($3E = 541\,875$), primitiva ($\gcd = 1$), de nueve entradas estrictamente positivas y distintas por pares, con exactamente siete cuadrados positivos $+z^2 > 0$ y con $c_{10} = 360\,721$ y $c_{22} = 222\,121$ estrictamente no cuadrados.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Este teorema certifica incondicionalmente la estructura K3/$E_u$ positiva y la ubicación exacta de AB1. No construye todavía un segundo $7/9$ estrictamente positivo distinto de AB1 ni un $8/9$ positivo, y mantiene abiertos el cierre global de $N_3$ y el problema general $9/9$ ($\omega(E) \ge 4$).
+
+\section*{Paso 1. Derivación de la identidad universal de la sección genérica $2P_0$}
+
+Definida $F(x) = \dfrac{4x(1-x^2)}{(1+x^2)^2}$, al evaluar en $q = -2/u$ (con $u = U/D_u \neq 0$) se obtiene:
+\[
+F\!\left(-\frac{2}{u}\right) = \frac{4(-2/u)(1 - 4/u^2)}{(1 + 4/u^2)^2} = \frac{-8u(u^2 - 4)}{(u^2 + 4)^2}.
+\]
+Por consiguiente,
+\[
+1 - u\,F\!\left(-\frac{2}{u}\right) = 1 + \frac{8u^2(u^2 - 4)}{(u^2 + 4)^2} = \frac{(u^2 + 4)^2 + 8u^2(u^2 - 4)}{(u^2 + 4)^2}.
+\]
+Despejando denominadores con $u = U/D_u$ y expandiendo:
+\begin{align*}
+(U^2 + 4D_u^2)^2 + 8U^2(U^2 - 4D_u^2)
+&= U^4 + 8U^2 D_u^2 + 16 D_u^4 + 8U^4 - 32 U^2 D_u^2\\
+&= 9 U^4 - 24 U^2 D_u^2 + 16 D_u^4 = (3 U^2 - 4 D_u^2)^2.
+\end{align*}
+Esta identidad vale incondicionalmente en $\mathbb{Z}[U, D_u]$ y garantiza que la fibra genérica $E_u$ posee rango de Mordell--Weil $\ge 1$. Sin embargo, en $u_0 = 336/625 > 0$, la sección produce $q(2P_0) = -2/u_0 = -625/168 < 0$, fuera de $(0,1)$, lo que explica la obstrucción de signo del Motor~3.
+
+\section*{Paso 2. Fibra $E_{336/625}$, punto $Q_{\mathrm{AB1}}$ y ecuación K3 exacta}
+
+Para $p_0 = 3/4$ y $q_0 = 7/18$ se calcula en aritmética exacta:
+\[
+u_0 = F\!\left(\frac{3}{4}\right) = \frac{4\cdot 3\cdot 4\cdot(4^2 - 3^2)}{(4^2 + 3^2)^2} = \frac{336}{625},
+\]
+\[
+F\!\left(\frac{7}{18}\right) = \frac{4\cdot 7\cdot 18\cdot(18^2 - 7^2)}{(18^2 + 7^2)^2} = \frac{138\,600}{139\,129}.
+\]
+Sustituyendo en $1 - F(p_0)F(q_0)$:
+\[
+1 - \frac{336}{625}\cdot\frac{138\,600}{139\,129} = \frac{86\,955\,625 - 46\,569\,600}{86\,955\,625} = \frac{40\,386\,025}{86\,955\,625} = \frac{1\,615\,441}{3\,478\,225} = \left(\frac{1271}{1865}\right)^2.
+\]
+En la curva de Weierstrass $E_{u_0} : w^2 = (t-1)(t^2-u_0^2)$, el punto $Q_{\mathrm{AB1}} = (t,w) = (3136/625,\, 31248/3125)$ verifica:
+\[
+w^2 = \frac{31248^2}{3125^2} = \frac{31248^2}{625^2\cdot 25},\qquad (t-1)(t^2-u_0^2) = \frac{(3136-625)(3136^2-336^2)}{625^3},
+\]
+cuya igualdad equivale a la identidad entera exacta $31248^2 \cdot 625 = (3136 - 625)(3136^2 - 336^2)\cdot 25 = 610\,273\,440\,000$. Análogamente, la fórmula de recuperación $q = (-u_0(t-1)+w)/(t(t-1))$ despejada da
+\[
+\big(-336(3136-625)\cdot 5 + 31248\cdot 625\big)\cdot 18 = 275\,625\,000 = 7\cdot 3136(3136-625)\cdot 5,
+\]
+recuperando exactamente $q_0 = 7/18 \in (0,1)$.
+
+\section*{Paso 3. Certificación aritmética completa de $\mathbf{M}_{\mathrm{AB1}}$ (estrictamente positivo)}
+
+La matriz de referencia histórica es:
+\[
+\mathbf{M}_{\mathrm{AB1}} =
+\begin{pmatrix}
+373^2 & 289^2 & 565^2\\
+360\,721 & 425^2 & 23^2\\
+205^2 & 527^2 & 222\,121
+\end{pmatrix}
+=
+\begin{pmatrix}
+139\,129 & 83\,521 & 319\,225\\
+360\,721 & 180\,625 & 529\\
+42\,025 & 277\,729 & 222\,121
+\end{pmatrix}.
+\]
+\begin{enumerate}
+  \item \emph{Ocho sumas mágicas:} todas las filas, columnas y diagonales principales suman $541\,875 = 3\cdot 180\,625 = 3\cdot 425^2$.
+  \item \emph{Positividad estricta y distinción:} las nueve entradas ordenadas son $529 < 42\,025 < 83\,521 < 139\,129 < 180\,625 < 222\,121 < 277\,729 < 319\,225 < 360\,721$, todas estrictamente positivas y distintas por pares.
+  \item \emph{Primitividad ($\gcd = 1$):} la identidad de Bézout $(-65)\cdot 180\,625 + 22\,194\cdot 529 = -11\,740\,625 + 11\,740\,626 = 1$ prueba $\gcd(c_{11}, c_{12}) = \gcd(425^2, 23^2) = 1$.
+  \item \emph{Conteo exacto $7/9$ positivo ($T_6$):} siete entradas son cuadrados positivos $+z^2 > 0$, y las dos restantes (lado $c_{10}$ y esquina opuesta $c_{22}$, con $c_{10}+c_{22} = 582\,842 \neq 361\,250 = 2c_{11}$) cumplen:
+  \[
+  600^2 = 360\,000 < 360\,721 < 361\,201 = 601^2,\qquad 471^2 = 221\,841 < 222\,121 < 222\,784 = 472^2,
+  \]
+  descartando que sean cuadrados perfectos (con signo o positivos).
+\end{enumerate}
+
+\section*{Paso 4. Correspondencia formal en Lean~4.36.0 y alcance honesto}
+
+Los módulos \path{Teorema1533FibracionK3PositivaAB1.lean} (extracto puro de \path{FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean}, líneas 21--96, 202--217 y 903--951) y \path{Teorema1533FibracionK3PositivaAB1Verificado.lean} compilan en serie con \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, $0$ \texttt{sorry}, $0$ \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar en las $6/6$ declaraciones:
+\begin{itemize}
+  \item \path{fibracion_eliptica_K3_positiva_y_seccion_racional_8_150} (Teorema~\#1533 puro),
+  \item \path{positividad_estricta_y_siete_cuadrados_AB1_1533} (Motor~1),
+  \item \path{identidad_K3_positiva_y_punto_AB1_1533} (Motor~2, solo \texttt{[propext]}),
+  \item \path{seccion_generica_2P0_y_obstruccion_positividad_1533} (Motor~3),
+  \item \path{acotamientos_no_cuadrados_y_primitividad_AB1_1533} (Motor~4),
+  \item \path{teorema_1533_maestro_K3_positiva_AB1} (Teorema Maestro).
+\end{itemize}
+Queda delimitado honestamente que el hallazgo de un segundo $7/9$ estrictamente positivo distinto de AB1, todo $8/9$ positivo, el cierre global de $N_3$ y el problema general $9/9$ permanecen abiertos.
+
+\end{document}

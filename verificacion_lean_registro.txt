@@ -1,0 +1,20 @@
+LEAN_ACTIVOS_INICIO: 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MILO_Seccion_8_150.fibracion_eliptica_K3_positiva_y_seccion_racional_8_150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.fibracion_eliptica_K3_positiva_y_seccion_racional_8_150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.positividad_estricta_y_siete_cuadrados_AB1_1533' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.identidad_K3_positiva_y_punto_AB1_1533' depends on axioms: [propext]
+'MILO_Seccion_8_150.seccion_generica_2P0_y_obstruccion_positividad_1533' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.acotamientos_no_cuadrados_y_primitividad_AB1_1533' depends on axioms: [propext]
+'MILO_Seccion_8_150.teorema_1533_maestro_K3_positiva_AB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
